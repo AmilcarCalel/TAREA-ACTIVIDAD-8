@@ -1,0 +1,30 @@
+{% extends "home/base.html" %}
+
+{% block content %}
+<div class="container py-4">
+  <h2>Nuevo autorizador</h2>
+  <form method="post" class="mt-3">
+    {% csrf_token %}
+    {% if form.non_field_errors %}
+      <div class="alert alert-danger">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="row g-3">
+      {% for field in form %}
+        <div class="col-md-6">
+          <label class="form-label">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}
+            <div class="text-danger small">{{ field.errors|striptags }}</div>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="mt-4 d-flex gap-2">
+      <button type="submit" class="btn btn-primary">Guardar</button>
+      <a href="{% url 'administradores' %}" class="btn btn-outline-secondary">Ver listado</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

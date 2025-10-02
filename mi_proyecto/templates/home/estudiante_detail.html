@@ -1,0 +1,17 @@
+{% extends "home/base.html" %}
+{% block title %}Detalle estudiante{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-3">Detalle del estudiante</h2>
+  <div class="card">
+    <div class="card-body">
+      <p><strong>Carnet:</strong> {{ estudiante.carnet }}</p>
+      <p><strong>Apellidos:</strong> {{ estudiante.apellido }}</p>
+      <p><strong>Nombres:</strong> {{ estudiante.nombre }}</p>
+      <p><strong>Correo:</strong> <a href="mailto:{{ estudiante.correo }}">{{ estudiante.correo }}</a></p>
+      <a class="btn btn-secondary" href="{% url 'estudiante_update' estudiante.pk %}">Editar</a>
+      <a class="btn btn-link" href="{% url 'estudiantes' %}">← Volver al listado</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

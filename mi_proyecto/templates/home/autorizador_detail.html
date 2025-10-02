@@ -1,0 +1,16 @@
+{% extends "home/base.html" %}
+{% block title %}Detalle administrador{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-3">Detalle del administrador</h2>
+  <div class="card">
+    <div class="card-body">
+      <p><strong>Apellidos:</strong> {{ autorizador.apellido }}</p>
+      <p><strong>Nombres:</strong> {{ autorizador.nombre }}</p>
+      <p><strong>Correo:</strong> <a href="mailto:{{ autorizador.correo }}">{{ autorizador.correo }}</a></p>
+      <a class="btn btn-secondary" href="{% url 'autorizador_update' autorizador.pk %}">Editar</a>
+      <a class="btn btn-link" href="{% url 'administradores' %}">← Volver al listado</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

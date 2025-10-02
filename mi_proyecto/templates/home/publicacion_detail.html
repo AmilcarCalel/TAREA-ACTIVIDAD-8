@@ -1,0 +1,33 @@
+{% extends "home/base.html" %}
+{% block title %}Detalle publicación{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h2 class="mb-1">{{ publicacion.titulo }}</h2>
+  <p class="text-muted mb-3">
+    Autor: {{ publicacion.autor.nombre }} {{ publicacion.autor.apellido }} •
+    Autorizado por:
+    {% if publicacion.autorizado_por %}
+      {{ publicacion.autorizado_por.nombre }} {{ publicacion.autorizado_por.apellido }}
+    {% else %}
+      <em>Pendiente</em>
+    {% endif %}
+    •
+    {% if publicacion.fecha %}{{ publicacion.fecha|date:"d/m/Y H:i" }}{% endif %}
+  </p>
+
+  {% if publicacion.resumen %}
+    <p><strong>Resumen:</strong> {{ publicacion.resumen }}</p>
+  {% endif %}
+
+  <div class="card">
+    <div class="card-body">
+      {{ publicacion.contenido|linebreaks }}
+    </div>
+  </div>
+
+  <div class="mt-3">
+    <a class="btn btn-secondary" href="{% url 'publicacion_update' publicacion.pk %}">Editar</a>
+    <a class="btn btn-link" href="{% url 'publicaciones' %}">← Volver al listado</a>
+  </div>
+</div>
+{% endblock %}

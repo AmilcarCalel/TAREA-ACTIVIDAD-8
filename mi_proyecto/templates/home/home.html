@@ -1,0 +1,33 @@
+{% extends "home/base.html" %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container px-5">
+    <h1 class="display-5 fw-bold mb-3">Bienvenidos</h1>
+    <p class="lead text-muted mb-4">
+      En esta página podrás encontrar articulos y noticias relevantes sobre las actividades de la universidad, además de poder publicar tus propias noticias
+    </p>
+
+    <div class="alert alert-warning shadow-sm">
+      <strong>Te podría interesar</strong>
+      <ol class="mb-0 mt-2">
+        <li><b></b> Publica tus propias noticas a través de la pestaña publicaciones </li>
+        <li> <b></b><b></b> Lee articulos interesantes sobre la universidad </li>
+        <li><b></b> Enterate de eso y más</li>
+      </ol>
+    </div>
+
+    <div class="row g-3 mt-2">
+      <div class="col-auto">
+        <a class="btn btn-primary rounded-pill px-4" href="{% url 'estudiantes' %}">Ver estudiantes</a>
+      </div>
+      <div class="col-auto">
+        <a class="btn btn-outline-primary rounded-pill px-4" href="{% url 'administradores' %}">Ver administradores</a>
+      </div>
+      <div class="col-auto">
+        <a class="btn btn-light rounded-pill px-4 border" href="{% url 'acerca' %}">Acerca de</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
